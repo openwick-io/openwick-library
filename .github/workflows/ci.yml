@@ -10,3 +10,4 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
       - run: node tools/build-index.mjs --check
+      - run: node tools/readme-table.mjs --check
