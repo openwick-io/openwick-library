@@ -28,6 +28,10 @@ jobs:
             echo "CHANGELOG.md has no section for $version" >&2
             exit 1
           fi
+          {
+            printf '\n---\n\n'
+            printf '**Full changelog:** [CHANGELOG.md](https://github.com/openwick-io/openwick-library/blob/%s/CHANGELOG.md)%s\n' "$GITHUB_REF_NAME" ' · [Browse the scripts](https://github.com/openwick-io/openwick-library#scripts) · [Script format](https://github.com/openwick-io/openwick-library/blob/main/docs/SCRIPT-FORMAT.md)'
+          } >> release-notes.md
           cat release-notes.md
       - name: Create GitHub Release
         env:

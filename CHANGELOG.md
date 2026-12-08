@@ -24,6 +24,11 @@ is the first version, assigned retroactively to the initial import.
 
 ## [0.1.0]
 
+The first labelled snapshot of the Openwick library: 24 free, open-source scripts (10 indicators and 14 strategies) that
+the Openwick app loads straight from GitHub and runs on your own device. Every script is one readable `.star` file with
+its own license header, a SHA-256 in `index.json` that the app verifies before it runs a download, and `param()` settings
+that become inputs in the app.
+
 ### Added
 
 - 24 free scripts under `scripts/`: 10 indicators and 14 strategies in the categories trend, mean-reversion,
