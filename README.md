@@ -3,7 +3,7 @@
 # Openwick Library
 
 **Free, open-source indicators and strategies for the Openwick charting app.**<br>
-24 scripts in Starlark, a small Python dialect. They run on your own device, with no account and no Openwick server.
+46 scripts in Starlark, a small Python dialect. They run on your own device, with no account and no Openwick server.
 
 [![CI](https://github.com/openwick-io/openwick-library/actions/workflows/ci.yml/badge.svg)](https://github.com/openwick-io/openwick-library/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/openwick-io/openwick-library?display_name=tag&sort=semver)](https://github.com/openwick-io/openwick-library/releases/latest)
@@ -17,7 +17,7 @@ is one readable `.star` file, so you can use it as it is or open it in the edito
 
 ## Features
 
-- **10 indicators and 14 strategies** in ten categories: trend, mean-reversion, momentum, breakout, volatility,
+- **24 indicators and 22 strategies** in ten categories: trend, mean-reversion, momentum, breakout, volatility,
   volume, oscillators, overlays, scalping and swing.
 - **No account needed.** The app reads the catalogue from a public CDN copy of this repository.
 - **Verified downloads.** `index.json` lists a SHA-256 for every script; the app rejects a download that does not
@@ -35,30 +35,52 @@ Strategies emit buy, sell and close signals and are backtested in the app; indic
 
 | Script | Kind | Category | Description |
 |---|---|---|---|
+| [ADX and DMI](scripts/indicators/adx-dmi.star) | indicator | trend | Wilder's ADX (trend strength) with +DI and -DI (trend direction). |
+| [Aroon](scripts/indicators/aroon.star) | indicator | trend | Aroon up and down: how recently the highest high and the lowest low happened. |
 | [ATR % Volatility](scripts/indicators/atr-percent.star) | indicator | volatility | ATR as a percentage of price: compare volatility across symbols. |
 | [Bollinger %B](scripts/indicators/bollinger-percent-b.star) | indicator | oscillators | Bollinger %B: where price sits inside the bands (0 = lower, 1 = upper). |
+| [Chaikin Money Flow](scripts/indicators/chaikin-money-flow.star) | indicator | volume | CMF: volume weighted by where each bar closes in its range. Above 0 means closes near the high. |
+| [Choppiness Index](scripts/indicators/choppiness-index.star) | indicator | volatility | Choppiness index: high values mean a sideways market, low values a trending one. |
+| [Commodity Channel Index](scripts/indicators/cci.star) | indicator | oscillators | CCI: distance of the typical price from its average, in units of the mean deviation. |
 | [Donchian Channels](scripts/indicators/donchian-channels.star) | indicator | overlays | Donchian channels with midline. |
 | [Fibonacci EMA Ribbon](scripts/indicators/trend-ribbon.star) | indicator | overlays | Fibonacci EMA ribbon: 8 / 13 / 21 / 34 / 55. |
+| [Hull Moving Average](scripts/indicators/hull-ma.star) | indicator | overlays | Hull moving average: smooth, with less lag than an SMA or EMA of the same length. |
+| [Ichimoku Cloud](scripts/indicators/ichimoku-cloud.star) | indicator | overlays | Ichimoku conversion line, base line and the two cloud edges for the current bar. The part of the cloud ahead of price and the lagging line are not drawn. |
+| [Keltner Channels](scripts/indicators/keltner-channels.star) | indicator | overlays | Keltner channels: an EMA with bands at a multiple of the ATR. |
 | [MACD Histogram](scripts/indicators/macd-histogram.star) | indicator | oscillators | MACD, signal and histogram in a separate pane. |
+| [Money Flow Index](scripts/indicators/money-flow-index.star) | indicator | volume | MFI: an RSI-like oscillator that weighs price moves by traded volume. |
 | [OBV Divergence](scripts/indicators/obv-divergence.star) | indicator | volume | OBV divergence: +1 when price falls while OBV rises (bullish), -1 for the opposite. |
+| [Parabolic SAR](scripts/indicators/parabolic-sar.star) | indicator | overlays | Wilder's parabolic stop-and-reverse level, drawn as a line. |
+| [Previous Day High and Low](scripts/indicators/previous-day-levels.star) | indicator | overlays | High and low of the previous UTC day, for intraday charts. |
+| [Realized Volatility](scripts/indicators/realized-volatility.star) | indicator | volatility | Standard deviation of the log returns, as a yearly percentage for a market that never closes. |
+| [Relative Volume](scripts/indicators/relative-volume.star) | indicator | volume | Volume of each bar compared with the average of the bars before it (1 = normal). |
 | [RSI Zones](scripts/indicators/rsi-zones.star) | indicator | oscillators | RSI with a smoothed signal line and configurable zones. |
 | [Stochastic %K/%D](scripts/indicators/stochastic.star) | indicator | oscillators | Stochastic oscillator %K / %D. |
 | [Supertrend Line](scripts/indicators/supertrend-line.star) | indicator | overlays | Supertrend-style trailing line from ATR bands (no signals, just the line). |
 | [VWAP Bands](scripts/indicators/vwap-bands.star) | indicator | overlays | VWAP with standard-deviation bands. |
+| [Williams %R](scripts/indicators/williams-r.star) | indicator | oscillators | Williams %R: where the close sits in the recent high-low range (0 = high, -100 = low). |
+| [ADX Trend Filter](scripts/strategies/adx-trend.star) | strategy | trend | Long when ADX is above the level and +DI is above -DI; exit when -DI takes over. ATR stop. |
 | [ATR Trailing Trend](scripts/strategies/atr-trail.star) | strategy | trend | Supertrend-style ATR trailing stop: flips long/short when price closes through the trail. |
 | [Bollinger Squeeze Expansion](scripts/strategies/squeeze-expansion.star) | strategy | volatility | Volatility squeeze: wait for the tightest Bollinger width in N bars, trade the expansion. |
 | [Bollinger Volume Breakout](scripts/strategies/bollinger-breakout.star) | strategy | breakout | Breakout above the upper Bollinger band, confirmed by above-average volume. |
 | [Donchian Turtle Breakout](scripts/strategies/donchian-breakout.star) | strategy | breakout | Turtle-style: enter on a new N-bar high, exit on an M-bar low, 2 ATR initial stop. |
 | [EMA 9/21 Scalper](scripts/strategies/ema-scalper.star) | strategy | scalping | Fast 9/21 EMA scalper with fixed percentage stop and target. |
 | [EMA Cross](scripts/strategies/ema-cross.star) | strategy | trend | Classic trend following: go long when the fast EMA crosses above the slow EMA. |
+| [Hull MA Turn](scripts/strategies/hull-turn.star) | strategy | swing | Long when the Hull moving average turns up above a long EMA; exit when it turns down. ATR stop. |
+| [Ichimoku Cloud Breakout](scripts/strategies/ichimoku-breakout.star) | strategy | trend | Long when price closes above the cloud with the conversion line above the base line; exit on a close below the base line. |
+| [Inside Bar Breakout](scripts/strategies/inside-bar-breakout.star) | strategy | breakout | In an uptrend: long when price closes above the high of the bar before an inside bar; stop at its low, exit below the EMA. |
 | [Keltner Snapback](scripts/strategies/keltner-reversion.star) | strategy | mean-reversion | Keltner channel mean reversion: buy closes below the lower channel, exit at the EMA. |
 | [MACD Trend Momentum](scripts/strategies/macd-momentum.star) | strategy | momentum | MACD signal-line crosses, traded only in the direction of the 100 EMA. |
+| [NR7 Breakout](scripts/strategies/nr7-breakout.star) | strategy | breakout | After the narrowest bar of the last seven: long on a close above its high; stop at its low, exit after a number of bars. |
 | [OBV Confirmed Trend](scripts/strategies/obv-trend.star) | strategy | volume | Volume-confirmed trend: long while OBV is above its EMA and price is above the 50 EMA. |
+| [Opening Range Breakout](scripts/strategies/opening-range-breakout.star) | strategy | breakout | Intraday: long on the first close above the range of the first hours of the UTC day; exit at the start of the last hour. Use bars of one hour or less. |
 | [ROC Momentum Burst](scripts/strategies/roc-momentum.star) | strategy | momentum | Rate-of-change momentum burst above a threshold, filtered by the 50 EMA. |
 | [RSI Mean Reversion](scripts/strategies/rsi-reversion.star) | strategy | mean-reversion | Buy when RSI recovers from oversold inside a long-term uptrend; exit when it leaves overbought. |
 | [RSI(2) Pullback](scripts/strategies/rsi2-pullback.star) | strategy | mean-reversion | Connors-style RSI(2) pullback in an uptrend; exit on a close above the 5 SMA. |
+| [Time-Series Momentum](scripts/strategies/time-series-momentum.star) | strategy | momentum | Checks the return over a long window at fixed steps: long while it is positive, out of the market while it is negative. |
 | [Triple EMA Swing](scripts/strategies/triple-ema-swing.star) | strategy | swing | Swing entries when 8 > 21 > 55 EMAs are stacked; exit on a close below the 21 EMA. |
 | [VWAP Scalper](scripts/strategies/vwap-scalper.star) | strategy | scalping | Intraday scalper: fade stretches below VWAP, take profit back at VWAP. |
+| [Z-Score Reversion](scripts/strategies/zscore-reversion.star) | strategy | mean-reversion | Long when price is far below its average, measured in standard deviations, inside a long-term uptrend; exit back at the average. |
 
 <!-- scripts-table:end -->
 

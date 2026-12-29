@@ -12,6 +12,11 @@ is the first version, assigned retroactively to the initial import.
 
 ### Added
 
+- 14 indicators: ADX and DMI, Aroon, Chaikin Money Flow, Choppiness Index, Commodity Channel Index, Hull Moving Average,
+  Ichimoku Cloud, Keltner Channels, Money Flow Index, Parabolic SAR, Previous Day High and Low, Realized Volatility,
+  Relative Volume and Williams %R.
+- 8 strategies: ADX Trend Filter, Hull MA Turn, Ichimoku Cloud Breakout, Inside Bar Breakout, NR7 Breakout, Opening Range
+  Breakout, Time-Series Momentum and Z-Score Reversion.
 - `CONTRIBUTING.md`, `docs/SCRIPT-FORMAT.md` and `docs/INDEX.md`.
 - `tools/readme-table.mjs`, which generates the script table in the README from `index.json` and checks it in CI.
 - `CHANGELOG.md`, a release workflow (`.github/workflows/release.yml`) and `docs/RELEASING.md`.

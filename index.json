@@ -2,6 +2,60 @@
   "format": 1,
   "scripts": [
     {
+      "id": "adx-dmi",
+      "name": "ADX and DMI",
+      "kind": "indicator",
+      "category": "trend",
+      "tags": [
+        "adx",
+        "dmi",
+        "trend-strength"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Wilder's ADX (trend strength) with +DI and -DI (trend direction).",
+      "path": "scripts/indicators/adx-dmi.star",
+      "sha256": "03585ddb7bfb1d509e0555bbe1bd55ec4fc685edc95b635b0efdbebdafffbc24",
+      "bytes": 982,
+      "params": [
+        {
+          "name": "length",
+          "default": 14,
+          "type": "int"
+        },
+        {
+          "name": "level",
+          "default": 25,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "aroon",
+      "name": "Aroon",
+      "kind": "indicator",
+      "category": "trend",
+      "tags": [
+        "aroon",
+        "trend"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Aroon up and down: how recently the highest high and the lowest low happened.",
+      "path": "scripts/indicators/aroon.star",
+      "sha256": "62e4e02820522724a8b5a4a04bb0c9c6da562dc5bf8b79c06a019425b21cb161",
+      "bytes": 997,
+      "params": [
+        {
+          "name": "length",
+          "default": 25,
+          "type": "int"
+        }
+      ]
+    },
+    {
       "id": "atr-percent",
       "name": "ATR % Volatility",
       "kind": "indicator",
@@ -55,6 +109,80 @@
       ]
     },
     {
+      "id": "chaikin-money-flow",
+      "name": "Chaikin Money Flow",
+      "kind": "indicator",
+      "category": "volume",
+      "tags": [
+        "cmf",
+        "volume",
+        "accumulation"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "CMF: volume weighted by where each bar closes in its range. Above 0 means closes near the high.",
+      "path": "scripts/indicators/chaikin-money-flow.star",
+      "sha256": "2287c65c15baaef4ef7bf99c1ce0282f846a7460fe4cb51ca307fd99993aba53",
+      "bytes": 565,
+      "params": [
+        {
+          "name": "length",
+          "default": 20,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "choppiness-index",
+      "name": "Choppiness Index",
+      "kind": "indicator",
+      "category": "volatility",
+      "tags": [
+        "choppiness",
+        "range",
+        "trend-strength"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Choppiness index: high values mean a sideways market, low values a trending one.",
+      "path": "scripts/indicators/choppiness-index.star",
+      "sha256": "ea28a9e839ded35eb62fe334b88c2a4f6b159cc7a885bbf5d005f0af5f5fa625",
+      "bytes": 670,
+      "params": [
+        {
+          "name": "length",
+          "default": 14,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "cci",
+      "name": "Commodity Channel Index",
+      "kind": "indicator",
+      "category": "oscillators",
+      "tags": [
+        "cci",
+        "oscillator"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "CCI: distance of the typical price from its average, in units of the mean deviation.",
+      "path": "scripts/indicators/cci.star",
+      "sha256": "ee6fa0f6086e8a4e4f079dff32a8f7ad031c867d442aa977d6ccf4497880cf73",
+      "bytes": 740,
+      "params": [
+        {
+          "name": "length",
+          "default": 20,
+          "type": "int"
+        }
+      ]
+    },
+    {
       "id": "donchian-channels",
       "name": "Donchian Channels",
       "kind": "indicator",
@@ -98,6 +226,105 @@
       "params": []
     },
     {
+      "id": "hull-ma",
+      "name": "Hull Moving Average",
+      "kind": "indicator",
+      "category": "overlays",
+      "tags": [
+        "hull",
+        "moving-average"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Hull moving average: smooth, with less lag than an SMA or EMA of the same length.",
+      "path": "scripts/indicators/hull-ma.star",
+      "sha256": "df06c1fb54dd20362c59daf21b11d53e41b5a32abdadcccc6080669ccf7524b4",
+      "bytes": 445,
+      "params": [
+        {
+          "name": "length",
+          "default": 55,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "ichimoku-cloud",
+      "name": "Ichimoku Cloud",
+      "kind": "indicator",
+      "category": "overlays",
+      "tags": [
+        "ichimoku",
+        "cloud",
+        "trend"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Ichimoku conversion line, base line and the two cloud edges for the current bar. The part of the cloud ahead of price and the lagging line are not drawn.",
+      "path": "scripts/indicators/ichimoku-cloud.star",
+      "sha256": "90d6344e9e31d4c9e45a5eac92ccb9bbf2049dbd7fbee9baabc0a44bd0602f9f",
+      "bytes": 945,
+      "params": [
+        {
+          "name": "conversion",
+          "default": 9,
+          "type": "int"
+        },
+        {
+          "name": "base",
+          "default": 26,
+          "type": "int"
+        },
+        {
+          "name": "shift",
+          "default": 26,
+          "type": "int"
+        },
+        {
+          "name": "span_b",
+          "default": 52,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "keltner-channels",
+      "name": "Keltner Channels",
+      "kind": "indicator",
+      "category": "overlays",
+      "tags": [
+        "keltner",
+        "channel",
+        "atr"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Keltner channels: an EMA with bands at a multiple of the ATR.",
+      "path": "scripts/indicators/keltner-channels.star",
+      "sha256": "7817a6736ccc890bc9b79cd2e90116074ab005808c0b0dd93c3c3b28ec8c23d5",
+      "bytes": 460,
+      "params": [
+        {
+          "name": "length",
+          "default": 20,
+          "type": "int"
+        },
+        {
+          "name": "atr_len",
+          "default": 10,
+          "type": "int"
+        },
+        {
+          "name": "mult",
+          "default": 2,
+          "type": "float"
+        }
+      ]
+    },
+    {
       "id": "macd-histogram",
       "name": "MACD Histogram",
       "kind": "indicator",
@@ -132,6 +359,41 @@
       ]
     },
     {
+      "id": "money-flow-index",
+      "name": "Money Flow Index",
+      "kind": "indicator",
+      "category": "volume",
+      "tags": [
+        "mfi",
+        "volume",
+        "oscillator"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "MFI: an RSI-like oscillator that weighs price moves by traded volume.",
+      "path": "scripts/indicators/money-flow-index.star",
+      "sha256": "434f83fd3df686604ce8c5d8527aaae6518cff351d3913ac7b0dbef2451d5d42",
+      "bytes": 782,
+      "params": [
+        {
+          "name": "length",
+          "default": 14,
+          "type": "int"
+        },
+        {
+          "name": "overbought",
+          "default": 80,
+          "type": "float"
+        },
+        {
+          "name": "oversold",
+          "default": 20,
+          "type": "float"
+        }
+      ]
+    },
+    {
       "id": "obv-divergence",
       "name": "OBV Divergence",
       "kind": "indicator",
@@ -153,6 +415,108 @@
           "name": "length",
           "default": 14,
           "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "parabolic-sar",
+      "name": "Parabolic SAR",
+      "kind": "indicator",
+      "category": "overlays",
+      "tags": [
+        "sar",
+        "trailing-stop"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Wilder's parabolic stop-and-reverse level, drawn as a line.",
+      "path": "scripts/indicators/parabolic-sar.star",
+      "sha256": "7b6a70eca4326c9e250bffe9817c9fdc7a2c5efa71b8f945dfcf392bb018cfe1",
+      "bytes": 1205,
+      "params": [
+        {
+          "name": "step",
+          "default": 0.02,
+          "type": "float"
+        },
+        {
+          "name": "max",
+          "default": 0.2,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "previous-day-levels",
+      "name": "Previous Day High and Low",
+      "kind": "indicator",
+      "category": "overlays",
+      "tags": [
+        "levels",
+        "support",
+        "resistance",
+        "intraday"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "High and low of the previous UTC day, for intraday charts.",
+      "path": "scripts/indicators/previous-day-levels.star",
+      "sha256": "812b144c5938e73a61f979863abee1d09e4a642d71e36671c938842abbcc8688",
+      "bytes": 967,
+      "params": []
+    },
+    {
+      "id": "realized-volatility",
+      "name": "Realized Volatility",
+      "kind": "indicator",
+      "category": "volatility",
+      "tags": [
+        "volatility",
+        "annualized"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Standard deviation of the log returns, as a yearly percentage for a market that never closes.",
+      "path": "scripts/indicators/realized-volatility.star",
+      "sha256": "3c0be94ea2dc3c76744d7b106c750ad67a144225db6a0778c4e5c903ef4c03d4",
+      "bytes": 759,
+      "params": [
+        {
+          "name": "length",
+          "default": 30,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "relative-volume",
+      "name": "Relative Volume",
+      "kind": "indicator",
+      "category": "volume",
+      "tags": [
+        "volume",
+        "rvol"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Volume of each bar compared with the average of the bars before it (1 = normal).",
+      "path": "scripts/indicators/relative-volume.star",
+      "sha256": "aa4b1ddcbafd939e212c2dcb8dd876c51263fda08125ad270342eab5eab9004d",
+      "bytes": 553,
+      "params": [
+        {
+          "name": "length",
+          "default": 20,
+          "type": "int"
+        },
+        {
+          "name": "high_level",
+          "default": 2,
+          "type": "float"
         }
       ]
     },
@@ -283,6 +647,75 @@
         {
           "name": "outer",
           "default": 2,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "williams-r",
+      "name": "Williams %R",
+      "kind": "indicator",
+      "category": "oscillators",
+      "tags": [
+        "williams",
+        "oscillator"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Williams %R: where the close sits in the recent high-low range (0 = high, -100 = low).",
+      "path": "scripts/indicators/williams-r.star",
+      "sha256": "7dab67d8f32ad1c6bfaed61531d47bb203fd46b702efa55451a347e70d21dd85",
+      "bytes": 555,
+      "params": [
+        {
+          "name": "length",
+          "default": 14,
+          "type": "int"
+        },
+        {
+          "name": "overbought",
+          "default": -20,
+          "type": "float"
+        },
+        {
+          "name": "oversold",
+          "default": -80,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "adx-trend",
+      "name": "ADX Trend Filter",
+      "kind": "strategy",
+      "category": "trend",
+      "tags": [
+        "adx",
+        "dmi",
+        "trend"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Long when ADX is above the level and +DI is above -DI; exit when -DI takes over. ATR stop.",
+      "path": "scripts/strategies/adx-trend.star",
+      "sha256": "d0e7aa9c1c66e03bf549d0dda6d37c390df7df34fa1124448bafc869d253c431",
+      "bytes": 1542,
+      "params": [
+        {
+          "name": "length",
+          "default": 14,
+          "type": "int"
+        },
+        {
+          "name": "level",
+          "default": 25,
+          "type": "float"
+        },
+        {
+          "name": "stop_atr",
+          "default": 3,
           "type": "float"
         }
       ]
@@ -487,6 +920,110 @@
       ]
     },
     {
+      "id": "hull-turn",
+      "name": "Hull MA Turn",
+      "kind": "strategy",
+      "category": "swing",
+      "tags": [
+        "hull",
+        "moving-average",
+        "swing"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Long when the Hull moving average turns up above a long EMA; exit when it turns down. ATR stop.",
+      "path": "scripts/strategies/hull-turn.star",
+      "sha256": "0b15e5b3ad75fd95c969c80fd7d1d17764bee3cf426d90180326aa3c007da13d",
+      "bytes": 1034,
+      "params": [
+        {
+          "name": "length",
+          "default": 55,
+          "type": "int"
+        },
+        {
+          "name": "trend_len",
+          "default": 200,
+          "type": "int"
+        },
+        {
+          "name": "stop_atr",
+          "default": 3,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "ichimoku-breakout",
+      "name": "Ichimoku Cloud Breakout",
+      "kind": "strategy",
+      "category": "trend",
+      "tags": [
+        "ichimoku",
+        "cloud",
+        "breakout"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Long when price closes above the cloud with the conversion line above the base line; exit on a close below the base line.",
+      "path": "scripts/strategies/ichimoku-breakout.star",
+      "sha256": "eff99e6ad27abeb63cda9f5a2e617434157b3fb5089b04a62bb61bed1501a43c",
+      "bytes": 1544,
+      "params": [
+        {
+          "name": "conversion",
+          "default": 9,
+          "type": "int"
+        },
+        {
+          "name": "base",
+          "default": 26,
+          "type": "int"
+        },
+        {
+          "name": "shift",
+          "default": 26,
+          "type": "int"
+        },
+        {
+          "name": "span_b",
+          "default": 52,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "inside-bar-breakout",
+      "name": "Inside Bar Breakout",
+      "kind": "strategy",
+      "category": "breakout",
+      "tags": [
+        "inside-bar",
+        "price-action"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "In an uptrend: long when price closes above the high of the bar before an inside bar; stop at its low, exit below the EMA.",
+      "path": "scripts/strategies/inside-bar-breakout.star",
+      "sha256": "3b52f3c79d32ee1a9cbb89eed9e193a6ea17b5ad24926231de2e0b242aa223d4",
+      "bytes": 979,
+      "params": [
+        {
+          "name": "trend_len",
+          "default": 50,
+          "type": "int"
+        },
+        {
+          "name": "wait_bars",
+          "default": 3,
+          "type": "int"
+        }
+      ]
+    },
+    {
       "id": "keltner-reversion",
       "name": "Keltner Snapback",
       "kind": "strategy",
@@ -561,6 +1098,46 @@
       ]
     },
     {
+      "id": "nr7-breakout",
+      "name": "NR7 Breakout",
+      "kind": "strategy",
+      "category": "breakout",
+      "tags": [
+        "nr7",
+        "volatility",
+        "breakout"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "After the narrowest bar of the last seven: long on a close above its high; stop at its low, exit after a number of bars.",
+      "path": "scripts/strategies/nr7-breakout.star",
+      "sha256": "bf1b7bedc1e096b959478fe131f5793dc59c4ccc07759cc6571b9eea42ccbb6e",
+      "bytes": 1022,
+      "params": [
+        {
+          "name": "length",
+          "default": 7,
+          "type": "int"
+        },
+        {
+          "name": "hold_bars",
+          "default": 10,
+          "type": "int"
+        },
+        {
+          "name": "wait_bars",
+          "default": 3,
+          "type": "int"
+        },
+        {
+          "name": "trend_len",
+          "default": 100,
+          "type": "int"
+        }
+      ]
+    },
+    {
       "id": "obv-trend",
       "name": "OBV Confirmed Trend",
       "kind": "strategy",
@@ -586,6 +1163,31 @@
         {
           "name": "price_len",
           "default": 50,
+          "type": "int"
+        }
+      ]
+    },
+    {
+      "id": "opening-range-breakout",
+      "name": "Opening Range Breakout",
+      "kind": "strategy",
+      "category": "breakout",
+      "tags": [
+        "intraday",
+        "opening-range",
+        "breakout"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Intraday: long on the first close above the range of the first hours of the UTC day; exit at the start of the last hour. Use bars of one hour or less.",
+      "path": "scripts/strategies/opening-range-breakout.star",
+      "sha256": "8e2e9402537443a546a6be798594ce5d384f724520ec77092e4050cfa63a30d9",
+      "bytes": 1585,
+      "params": [
+        {
+          "name": "range_hours",
+          "default": 4,
           "type": "int"
         }
       ]
@@ -689,6 +1291,36 @@
       ]
     },
     {
+      "id": "time-series-momentum",
+      "name": "Time-Series Momentum",
+      "kind": "strategy",
+      "category": "momentum",
+      "tags": [
+        "momentum",
+        "trend",
+        "rebalancing"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Checks the return over a long window at fixed steps: long while it is positive, out of the market while it is negative.",
+      "path": "scripts/strategies/time-series-momentum.star",
+      "sha256": "d82a84da6d5362cab83c80fcc412711cc5f8b9f59c4c2423404cb09806787a6a",
+      "bytes": 962,
+      "params": [
+        {
+          "name": "lookback",
+          "default": 90,
+          "type": "int"
+        },
+        {
+          "name": "check_every",
+          "default": 7,
+          "type": "int"
+        }
+      ]
+    },
+    {
       "id": "triple-ema-swing",
       "name": "Triple EMA Swing",
       "kind": "strategy",
@@ -749,6 +1381,46 @@
         {
           "name": "band",
           "default": 2,
+          "type": "float"
+        }
+      ]
+    },
+    {
+      "id": "zscore-reversion",
+      "name": "Z-Score Reversion",
+      "kind": "strategy",
+      "category": "mean-reversion",
+      "tags": [
+        "z-score",
+        "statistics",
+        "mean-reversion"
+      ],
+      "version": "1.0.0",
+      "author": "openwick",
+      "license": "Apache-2.0",
+      "description": "Long when price is far below its average, measured in standard deviations, inside a long-term uptrend; exit back at the average.",
+      "path": "scripts/strategies/zscore-reversion.star",
+      "sha256": "f90634f84e00615521ec1484dc8ee5da0a5bdeb65c0b7bcebe25ae057db2ed0b",
+      "bytes": 1066,
+      "params": [
+        {
+          "name": "length",
+          "default": 20,
+          "type": "int"
+        },
+        {
+          "name": "entry_z",
+          "default": 2,
+          "type": "float"
+        },
+        {
+          "name": "trend_len",
+          "default": 200,
+          "type": "int"
+        },
+        {
+          "name": "stop_atr",
+          "default": 3,
           "type": "float"
         }
       ]
