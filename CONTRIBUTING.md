@@ -11,7 +11,18 @@ Contributions of new indicators and strategies, and fixes to existing ones, are 
    maintainer reviews every script before it is merged.
 
 A script must do what its description says, with no misleading names or claims and no performance promises. The
-`license` header must name an OSI-approved license. By contributing you agree that your contribution is licensed
-under the license in its header (Apache-2.0 recommended).
+`license` header must name an OSI-approved license. Apache-2.0 is recommended.
+
+By opening a pull request you agree that:
+
+- you wrote the contribution yourself, or have the right to submit it,
+- a script is licensed under the license in its header, and everything else under the
+  [GNU AGPL, version 3 only](LICENSE),
+- Elias Gottsbacher, the owner of Openwick, may also use it and license it to others under different terms, including
+  commercial ones. This right is worldwide, free of charge, permanent and covers copyright and your patents that the
+  contribution uses.
+
+You keep the copyright to your work.
+
 
 See [docs/INDEX.md](docs/INDEX.md) for how the index works.

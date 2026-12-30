@@ -7,7 +7,7 @@
 
 [![CI](https://github.com/openwick-io/openwick-library/actions/workflows/ci.yml/badge.svg)](https://github.com/openwick-io/openwick-library/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/openwick-io/openwick-library?display_name=tag&sort=semver)](https://github.com/openwick-io/openwick-library/releases/latest)
-[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Scripts: Apache-2.0](https://img.shields.io/badge/scripts-Apache--2.0-blue.svg)](scripts/LICENSE)
 
 </div>
 
@@ -177,5 +177,8 @@ Releases are described in [docs/RELEASING.md](docs/RELEASING.md); changes are li
 
 ## License
 
-The repository and the scripts by `openwick` are Apache-2.0. See [LICENSE](LICENSE). Each script states its own license
+Copyright (C) 2026 Elias Gottsbacher. The scripts by `openwick` are under the [Apache License 2.0](scripts/LICENSE):
+build on them and choose any license for the result, as long as you keep the notices it asks for. The rest of the
+repository is under the [GNU AGPL, version 3](LICENSE) only; what was published before this change stays under
+Apache-2.0. Each script states its own license
 in its header. Nothing here is financial advice.
